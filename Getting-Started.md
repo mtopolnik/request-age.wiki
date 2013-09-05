@@ -57,5 +57,6 @@ function test() {
   function step3(r) {
     firstItem = xpath('/resp/items/item[1]/text()').evaluateFirst(r.xmlBody());
   }
+  step1();
 }
 ```
