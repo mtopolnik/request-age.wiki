@@ -1,6 +1,6 @@
 This can be used as a minimalist example of a testing script:
 
-```JavaScript
+```javascript
 function init() {
   test();
 }
@@ -16,7 +16,7 @@ If we need to extract data from the response, we should provide our own callback
 
 Let's say we receive an XML response:
 
-```JavaScript
+```javascript
 function init() { test(); }
 function test() {
   req('example').get('http://www.example.org').go(function(r) {
@@ -29,7 +29,7 @@ function test() {
 
 If you want to place another request based on the retrieved ID, you'll make it from inside the callback:
 
-```JavaScript
+```javascript
 function init() { test(); }
 function test() {
   req('example').get('http://www.example.org').go(function(r) {
@@ -43,7 +43,7 @@ function test() {
 Note that we now build our URL using the `url` function, which returns a URL builder object. Its method `s` adds path segments to the URL (you can read the method as "slash", if you like). So for example our URL will be `http://www.example.org/2343/list`. Again we supply a callback and extract the first list item.
 
 Now the main pattern of the asynchronous coding style is emerging: each successive HTTP request requires another callback to process it. If all the functions are defined in-place as above, the nesting level gets ever deeper. The preferred style, well-supported by the semantics of JavaScript's scopes, would be to define each function directly inside the `test` function:
-```JavaScript
+```javascript
 function init() { test(); }
 function test() {
   var id, firstItem;
