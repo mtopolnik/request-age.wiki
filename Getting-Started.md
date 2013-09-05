@@ -40,3 +40,22 @@ function test() {
   });
 }
 ```
+Note that we now build our URL using the `url` function, which returns a URL builder object. Its method `s` adds path segments to the URL (you can read the method as "slash", if you like). So for example our URL will be `http://www.example.org/2343/list`. Again we supply a callback and extract the first list item.
+
+Now the main pattern of the asynchronous coding style is emerging: each successive HTTP request requires another callback to process it. If all the functions are defined in-place as above, the nesting level gets ever deeper. The preferred style, well-supported by the semantics of JavaScript's scopes, would be to define each function directly inside the `test` function:
+```JavaScript
+function init() { test(); }
+function test() {
+  var id, firstItem;
+  function step1() {
+    req('example').get('http://www.example.org').go(step2);
+  }
+  function step2(r) {
+    id = xpath('/resp/user/id/text()').evaluateFirst(r.xmlBody());
+    req('getList').get(url('http://www.example.org').s(id, 'list')).go(step3);
+  }
+  function step3(r) {
+    firstItem = xpath('/resp/items/item[1]/text()').evaluateFirst(r.xmlBody());
+  }
+}
+```
