@@ -10,9 +10,9 @@ function test() {
 }
 ```
 
-It will stress-test an HTTP GET request to `wwww.example.org`. The `req()` function returns a request builder, and its `go()` method makes the request execute. `go(spy)` means that the `spy` function will be called with the response. `spy` is a built-in function which logs its argument at the `DEBUG` level. The log level is at `DEBUG` only during the initial call to `init()`, then switches to `INFO`, so this way you'll get just the first result in the logs and the main stress testing session will not inundate the logs. For exceptional cases where you want logging to remain on during the stress test, there is also the `infoSpy` function.
+It will stress-test an HTTP GET request to `wwww.example.org`. The `req()` function returns a request builder, and its `go()` method makes the request execute. `go(spy)` means that the `spy` function will be called with the response. `spy` is a built-in function which logs its argument at the `DEBUG` level. The logging level is configured to `DEBUG` only during the initial call to `init()`, then switches to `INFO`, so this way you'll get just the first result in the logs and the main stress testing session will not inundate the logs. For exceptional cases where you want logging to remain on during the stress test, there is also the `infoSpy` function.
 
-If we need to extract data from the response, we should provide our own callback function. RequestAge has built-in functions to parse the response as JSON and XML; otherwise you may obtain the answer as a `String`, binary data, or a Java `InputStream`. The response object passed to the callback has the native `com.ning.http.client.Response` instance as its prototype, so all its methods are supported.
+If we need to extract data from the response, we should provide our own callback function. *RequestAge* has built-in functions to parse the response as JSON and XML; otherwise you may obtain the response body as a `String`, binary data, or a Java `InputStream`. The response object passed to the callback has the native `com.ning.http.client.Response` instance as its prototype, so all its methods are supported.
 
 Let's say we receive an XML response:
 
@@ -42,7 +42,7 @@ function test() {
 ```
 Note that we now build our URL using the `url` function, which returns a URL builder object. Its method `s` adds path segments to the URL (you can read the method as "slash", if you like). So for example our URL will be `http://www.example.org/2343/list`. Again we supply a callback and extract the first list item.
 
-Now the main pattern of the asynchronous coding style is emerging: each successive HTTP request requires another callback to process it. If all the functions are defined in-place as above, the nesting level gets ever deeper. The preferred style, well-supported by the semantics of JavaScript's scopes, would be to define each function directly inside the `test` function:
+Now the main pattern of the asynchronous coding style is emerging: each successive HTTP request requires another callback to process it. If all the functions are defined in-place as above, the nesting level gets ever deeper. The preferred style, well-supported by the semantics of JavaScript's function scope, would be to define each function directly inside the `test` function:
 ```javascript
 function init() { test(); }
 function test() {
