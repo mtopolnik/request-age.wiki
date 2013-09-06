@@ -12,7 +12,7 @@ The most important function is `test()`, the only one which is repeatedly called
 
 ##`conf(b)`
 
-`conf(b)` is called first; its main purpose is to configure the `AsyncHttpClient` by calling methods on the supplied configuration builder. The builder object is primarily a wrapper around the Java class `com.ning.http.client.AsyncHttpClientConfig.Builder`, with one convenience method added: `proxy()`, which accepts a simple string in the form of `host:port`, as opposed to the native `setProxyServer`, which requires the construction of a `ProxyServer` instance.
+`conf(b)` is called first; its main purpose is to configure the `AsyncHttpClient` by calling methods on the supplied configuration builder `b`. The builder object is a wrapper around the Java class `com.ning.http.client.AsyncHttpClientConfig.Builder`, with just one convenience method added: `proxy()`, which accepts a simple string in the form of `host:port`, as opposed to the native `setProxyServer`, which requires the construction of a `ProxyServer` instance.
 
 ##`init()`
 
