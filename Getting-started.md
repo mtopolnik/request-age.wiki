@@ -1,7 +1,6 @@
 1. Create a project in Eclipse. Any project type will do, for example a simple "Project";
 
 2. create a file, name it `example.js`, and copy this into it:
-
 ```javascript
 function init() {
   test();
@@ -11,10 +10,9 @@ function test() {
   req('example').get('http://www.example.org').go(spy);
 }
 ```
+Replace the URL with something that will give a succesful response. **WARNING: choose the URL wisely, you don't want to get blacklisted as a DoS attacker of a public service!**
 
-replace the URL with something that will give a succesful response. **WARNING: choose the URL wisely, you don't want to get blacklisted as a DoS attacker of a public service!**
-
-3. right-click on the editor area, choose Run As -> RequestAge Script;
+3. right-click on the editor area, choose Run As -> RequestAge Script (or use the Run shortcut: Ctrl-F11 or ⌘+⇧+F11);
 
 4. the RequestAge and RequestAge History views should appear;
 
