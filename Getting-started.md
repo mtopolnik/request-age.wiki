@@ -40,7 +40,7 @@ On the second snapshot we see a situation typical for server overload:
 
 ![Histogram-overload](http://i811.photobucket.com/albums/zz35/mtopolnik/requestAge_zps6c81fd89.png)
 
-We are making 812 request per second and there are 4498 outstanding requests (and growing). The histogram is sloping to the right, meaning that the server is still serving many requests, giving preference to the older ones, but it is not able to keep up with the pressure. Note the yellow bar just to the right of the blue requests-per-second bar: this bar shows the *difference* between requests and responses per second. This is why it did not appear in the first histogram, where the requests and responses were balanced. Here we can see that there is an imbalance, resulting in the constant growth of the pending request count.
+About 8 seconds ago we raised the load to 812 requests per second and there are 4498 outstanding requests (and growing). The histogram is sloping to the right, meaning that the server is still serving many requests, giving preference to the older ones, but it is not able to keep up with the pressure. Note the yellow bar just to the right of the blue requests-per-second bar: this bar shows the *difference* between requests and responses per second. This is why it did not appear in the first histogram, where the requests and responses were balanced. Here we can see that there is an imbalance, resulting in the constant growth of the pending request count.
 
 
 ###More scripting
