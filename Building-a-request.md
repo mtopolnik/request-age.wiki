@@ -1,13 +1,20 @@
-HTTP requests are built by the `ReqBuilder` object, obtained by either
+HTTP requests are built by the `ReqBuilder` object, obtained with
 
 ```javascript
 req(<name>).<http-method>(<url>)
 ```
-or
+Here `<name>` is the name under which the request will be known in the GUI. If a request needs to be executed, but not shown in the GUI, the name can be left out:
 ```javascript
 req.<http-method>(<url>)
 ```
-The first form creates a named request, one which will be tracked in the stress testing session; the second one creates an unnamed request, which will not be tracked.
+Without explicit declaration, all named requests are tracked in the GUI. We can also explicitly enumerate all requests which we want to appear in the GUI:
+```javascript
+function init() {
+  req.declare('getList', 'getOneItem');
+  ...
+}
+```
+This approach makes it easier to switch the tracking of individual requests on and off as needed.
 
 ##Build the URL
 
