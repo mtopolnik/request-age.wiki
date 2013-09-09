@@ -109,7 +109,7 @@ To simplify response checking, and also to optimize memory usage, we can specify
 ```javascript
 req('example').get('http://www.example.org').accept('any').go(spy);
 ```
-The default is `success`: a response with an error status code will be labeled as a "failure" and the callback will not be called for it. This global default can be changed in the `init` method using for example
+The default is `success`: a response with an error status code will be labeled as a "failure" and the callback will not be called for it. This global default can be changed in the `init` method, for example
 ```javascript
 req.acceptableStatus('ok');
 ```
