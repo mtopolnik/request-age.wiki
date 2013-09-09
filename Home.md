@@ -1,3 +1,5 @@
+#Getting started
+
 This can be used as a minimalist example of a testing script:
 
 ```javascript
