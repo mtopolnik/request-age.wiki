@@ -34,10 +34,10 @@ Note how `s()`, `q()`, and `frag()` methods may be arbitrarily interleaved becau
 
 To promote easy composition, all varargs methods (`s()`, `q()`, and `pp()`) also accept an array at any position. The array will be flattened out (recursively), as if its elements were individual arguments (parameter-value pairs must stay together, however). For example this allows the following definition:
 ```javascript
-function insertTwoQps() {
+function commonQueryParams() {
    return ['show','title only', 'filter','user=damien'];
 }
-url('http://example.org').s('items').q(insertTwoQps())
+url('http://example.org').s('items').q(commonQueryParams())
 ```
 The result is
 ```url
