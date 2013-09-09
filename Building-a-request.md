@@ -89,3 +89,4 @@ function processXml(r) {
   spy('items: {}', xpath('/response/items/item').evaluate(r.xmlBody()));
 }
 ```
+XPath expressions are compiled on first usage and cached.
