@@ -32,7 +32,17 @@ http://example.org:8009/items/1/details;x=100?show=title+only#mid
 ```
 Note how `s()`, `q()`, and `frag()` methods may be arbitrarily interleaved because each independently builds its own part of the URL. The `pp()` method adds parameters to the latest path segment, so it must be properly ordered with respect to the `s()` method.
 
-To promote easy composition, all varargs methods (`s()`, `q()`, and `pp()`) also accept an array at any position. The array will be flattened out (recursively), as if its elements were individual arguments (parameter-value pairs must stay together, however).
+To promote easy composition, all varargs methods (`s()`, `q()`, and `pp()`) also accept an array at any position. The array will be flattened out (recursively), as if its elements were individual arguments (parameter-value pairs must stay together, however). For example this allows the following definition:
+```javascript
+function insertTwoQps() {
+   return ['show','title only', 'filter','user=damien'];
+}
+url('http://example.org').s('items').q(insertTwoQps())
+```
+The result is
+```url
+http://example.org/items?show=title+only&filter=user%253Ddamien
+```
 
 ##Add body to the request
 The method `body()` adds body to the request. There is special support to easily build an XML or JSON body. Any JavaScript object or array is automatically JSONized and there is an XML builder object:
