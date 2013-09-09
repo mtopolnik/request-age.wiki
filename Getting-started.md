@@ -45,6 +45,8 @@ We are making 812 request per second and there are 4498 outstanding requests (an
 
 ###More scripting
 
+We'll extend our basic script a bit and show a good idiom for chained requests.
+
 If we need to extract data from the response, we should provide our own callback function. *RequestAge* has built-in functions to parse the response as JSON and XML; otherwise you may obtain the response body as a `String`, binary data, or a Java `InputStream`. The response object passed to the callback has the native `com.ning.http.client.Response` instance as its prototype, so all its methods are supported.
 
 Let's say we receive an XML response:
