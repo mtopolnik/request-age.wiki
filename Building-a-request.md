@@ -76,7 +76,7 @@ The `go()` method takes an optional parameter, a callback function which will re
 A JSON response would be processed like this:
 
 ```javascript
-req('example').get('http://www.example.org').go(processExample);
+req('example').get('http://www.example.org').go(processJson);
 function processJson(r) { 
   spy('items: {}', r.jsonBody().items); 
 }
@@ -84,7 +84,7 @@ function processJson(r) {
 and for XML there's XPath support:
 
 ```javascript
-req('example').get('http://www.example.org').go(processExample);
+req('example').get('http://www.example.org').go(processXml);
 function processXml(r) { 
   spy('items: {}', xpath('/response/items/item').evaluate(r.xmlBody()));
 }
