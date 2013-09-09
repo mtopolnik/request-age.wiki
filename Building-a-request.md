@@ -66,7 +66,7 @@ will build this XML:
 </xa:root>
 ```
 
-##Execute the request and process the response
+##Execute request, process response
 The request is executed by calling the `go()` method:
 ```javascript
 req('example').get('http://www.example.org').go(spy);
