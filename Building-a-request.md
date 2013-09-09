@@ -77,5 +77,15 @@ A JSON response would be processed like this:
 
 ```javascript
 req('example').get('http://www.example.org').go(processExample);
-function processExample(r) { spy('items: {}', r.jsonBody().items); }
+function processJson(r) { 
+  spy('items: {}', r.jsonBody().items); 
+}
+```
+and for XML there's XPath support:
+
+```javascript
+req('example').get('http://www.example.org').go(processExample);
+function processXml(r) { 
+  spy('items: {}', xpath('/response/items/item').evaluate(r.xmlBody()));
+}
 ```
