@@ -90,3 +90,26 @@ function processXml(r) {
 }
 ```
 XPath expressions are compiled on first usage and cached.
+
+##More options
+
+###Delay
+If we don't want all requests in the test scenario to execute immediately, we can schedule them with a delay. We should never use `java.lang.Thread.sleep()` because that would block the worker thread. In the setting of a stress-testing session this would lead to a quick meltdown of stress tester's resources. The request is delayed by calling `delay()` on the request builder:
+```javascript
+function step1() {
+  req('delayedBy3sec').get('http://example.org/item').s(itemId).delay(3).go(step2);
+}
+function step2() { 
+  req('delayedBy3to5sec').get('http://example.org/user').s(userId).delay(3,5).go(spy); 
+}
+step1();
+```
+###Acceptable status codes
+To simplify response checking, and also to optimize memory usage, we can specify which HTTP status codes are deemed as an acceptable (non-error) response: either `any`, `success` (codes less than 400), or `ok` (just the 200-something codes):
+```javascript
+req('example').get('http://www.example.org').accept('any').go(spy);
+```
+The default is `success`: a response with an error status code will be labeled as a "failure" and the callback will not be called for it. This global default can be changed in the `init` method using for example
+```javascript
+req.acceptableStatus('ok');
+```
