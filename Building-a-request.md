@@ -22,7 +22,7 @@ The URL can be specified in full as a string, or built using the URL builder, ob
 ```javascript
 url(<base>)
 ```
-The URL base must contain at least the URL scheme and authority parts; path segments, path parameters, query parameters, and fragment may be added by invoking the builder's methods `s`, `pp`, and `q`, respectively. For example,
+The base URL must contain at least the URL scheme and authority parts; path segments, path parameters, query parameters, and fragment may be added by invoking the builder's methods `s`, `pp`, `q`, and `frag`, respectively. For example,
 ```javascript
 url('http://example.org:8009').frag('mid').s('items','1').q('show','title only').s('details').pp('x','100')
 ```
@@ -30,7 +30,7 @@ will build this URL:
 ```url
 http://example.org:8009/items/1/details;x=100?show=title+only#mid
 ```
-Note how the methods may be interleaved because each builds its own part of the URL. The exception is the `pp` method, which adds parameters to the latest path segment.
+Note how `s`, `q`, and `frag` methods may be arbitrarily interleaved because each independently builds its own part of the URL. The `pp` method adds parameters to the latest path segment, so it must be properly ordered with respect to the 's' method.
 
 ##Add body to the request
 The method `body()` adds body to the request. There is special support to easily build an XML or JSON body. Any JavaScript object or array is automatically JSONized and there is an XML builder object:
