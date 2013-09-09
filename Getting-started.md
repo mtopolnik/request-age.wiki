@@ -12,7 +12,7 @@ function test() {
 ```
 Replace the URL with something that will give a succesful response. **WARNING: choose the URL wisely, you don't want to get blacklisted as a DoS attacker of a public service!**
 
-3. right-click on the editor area, choose Run As -> RequestAge Script (or use the Run shortcut: Ctrl-F11 or ⌘⇧+F11);
+3. right-click on the editor area, choose Run As -> RequestAge Script (or use the Run shortcut: Ctrl-F11 or ⌘⇧F11);
 
 4. the RequestAge and RequestAge History views should appear;
 
@@ -20,7 +20,7 @@ Replace the URL with something that will give a succesful response. **WARNING: c
 
 ###Script explained
 
-It will stress-test an HTTP GET request to `wwww.example.org`. The `req()` function returns a request builder, and its `go()` method makes the request execute. `go(spy)` means that the `spy` function will be called with the response. `spy` is a built-in function which logs its argument at the `DEBUG` level. The logging level is configured to `DEBUG` only during the initial call to `init()`, then switches to `INFO`, so this way you'll get just the first result in the logs and the main stress testing session will not inundate the logs. For exceptional cases where you want logging to remain on during the stress test, there is also the `infoSpy` function.
+The presented script will stress-test an HTTP GET request to `wwww.example.org`. The `req()` function returns a request builder, and its `go()` method makes the request execute. `go(spy)` means that the `spy` function will be called with the response. `spy` is a built-in function which logs its argument at the `DEBUG` level. The logging level is configured to `DEBUG` only during the initial call to `init()`, then switches to `INFO`, so this way you'll get just the first result in the logs and the main stress testing session will not inundate the logs. For exceptional cases where you want logging to remain on during the stress test, there is also the `infoSpy` function.
 
 ###Histograms explained
 
@@ -31,16 +31,16 @@ The following picture shows a typical histogram for high, but bearable, server l
 Note the following elements:
 
 - *throttle* is the slider all the way to the left;
-- the blue bar next to it is a reading of the current request per second, shown numerically below it;
-- on the logarithmic scale itself, below the `10` marking, note a blue notch surrounded by a grey range: this visualizes the reciprocal of the average response time (the unit is 1/sec) and the associated confidence interval. We can read out 1/6th of a second average response and the confidence interval extending from 1/5th to 1/8th of a second;
-- the main part is occupied by the histogram: it shows for some age in seconds, how many pending requests there are of that age. The cluster just to the right of the zero mark shows that most requests are up to a tenth of a second old and the tiny dots more to the right shows that a few requests are waiting for up to a half second;
-- all the way to the right is the sum total of pending requests, presented as a number and graphically, as the tan line.
+- the blue bar next to it is a reading of the current request per second, shown numerically below it (354);
+- on the logarithmic scale itself, below the `10` marking, note a blue notch surrounded by a grey range: this visualizes the reciprocal of the average response time (the unit is 1/sec) and the associated confidence interval. We can read out 1/6th of a second average response and the confidence interval extending from approx. 1/5th to 1/8th of a second;
+- the main part is occupied by the histogram: for a given age in seconds, it shows how many pending requests there are of that age. The cluster just to the right of the zero mark shows that most requests are up to a tenth of a second old and the tiny dots more to the right show that a few requests are waiting for up to a half second;
+- all the way to the right is the sum total of pending requests, presented as a number (62) and graphically, as the tan line. The line will grow into a fat rectangle if the server goes into overload.
 
 On the second snapshot we see a situation typical for server overload:
 
 ![Histogram-overload](http://i811.photobucket.com/albums/zz35/mtopolnik/requestAge_zps6c81fd89.png)
 
-About 8 seconds ago we raised the load to 812 requests per second and there are 4498 outstanding requests (and growing). The histogram is sloping to the right, meaning that the server is still serving many requests, giving preference to the older ones, but it is not able to keep up with the pressure. Note the yellow bar just to the right of the blue requests-per-second bar: this bar shows the *difference* between requests and responses per second. This is why it did not appear in the first histogram, where the requests and responses were balanced. Here we can see that there is an imbalance, resulting in the constant growth of the pending request count.
+About 8 seconds ago we raised the load to 812 requests per second and there are 4498 outstanding requests (and growing). The histogram is sloping to the right, meaning that the server is still serving many requests, giving preference to the older ones, but it is not able to keep up with the pressure. Note the yellow bar just to the right of the blue requests-per-second bar: this bar shows the *difference* between requests and responses per second. It extends from the top of the blue bar down, towards the point which marks the current responses-per-second rate: 200. It did not appear in the first histogram, where the requests and responses were balanced. Here we can see that there is an imbalance, resulting in the constant growth of the pending request count.
 
 
 ###More scripting
