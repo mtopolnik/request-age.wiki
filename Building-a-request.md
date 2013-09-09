@@ -44,11 +44,14 @@ The result is
 http://example.org/items?show=title+only&filter=user%253Ddamien
 ```
 
-##Add body to the request
+##Add body
 The method `body()` adds body to the request. There is special support to easily build an XML or JSON body. Any JavaScript object or array is automatically JSONized and there is an XML builder object:
 ```javascript
 nsdecl('xa', 'http://example.org/xa');
-xml('root', ns('xa')).el('items').el('item').att('id', '1').textel('name','item-one', 'desc','the first item')
+xml('root', ns('xa'))
+  .el('items')
+    .el('item').att('id', '1')
+      .textel('name','item-one', 'desc','the first item')
 ```
 will build this XML:
 ```xml
@@ -61,4 +64,18 @@ will build this XML:
     </xa:item>
   </xa:items>
 </xa:root>
+```
+
+##Execute the request and process the response
+The request is executed by calling the `go()` method:
+```javascript
+req('example').get('http://www.example.org').go(spy);
+```
+The `go()` method takes an optional parameter, a callback function which will receive the response. In the above example, the built-in `spy()` function is passed as the callback. This will cause the response to be logged during the init phase. If the response needs no other processing, this is a good default choice.
+
+A JSON response would be processed like this:
+
+```javascript
+req('example').get('http://www.example.org').go(processExample);
+function processExample(r) { spy('items: {}', r.jsonBody().items); }
 ```
