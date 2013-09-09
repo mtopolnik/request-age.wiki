@@ -1,4 +1,6 @@
-This can be used as a minimalist example of a testing script:
+1. Create a project in Eclipse. Any project type will do, for example a simple "Project";
+
+2. create a file, name it `example.js`, and copy this into it:
 
 ```javascript
 function init() {
@@ -10,7 +12,20 @@ function test() {
 }
 ```
 
+replace the URL with something that will give a succesful response. **WARNING: choose the URL wisely, you don't want to get blacklisted as a DoS attacker of a public service!**
+
+3. right-click on the editor area, choose Run As -> RequestAge Script;
+
+4. the RequestAge and RequestAge History views should appear;
+
+5. in the RequestAge view, find the slider to the left: this is the *throttle*. Apply it gently and watch what happens on the histogram.
+
+
+###Script explained
+
 It will stress-test an HTTP GET request to `wwww.example.org`. The `req()` function returns a request builder, and its `go()` method makes the request execute. `go(spy)` means that the `spy` function will be called with the response. `spy` is a built-in function which logs its argument at the `DEBUG` level. The logging level is configured to `DEBUG` only during the initial call to `init()`, then switches to `INFO`, so this way you'll get just the first result in the logs and the main stress testing session will not inundate the logs. For exceptional cases where you want logging to remain on during the stress test, there is also the `infoSpy` function.
+
+###More scripting
 
 If we need to extract data from the response, we should provide our own callback function. *RequestAge* has built-in functions to parse the response as JSON and XML; otherwise you may obtain the response body as a `String`, binary data, or a Java `InputStream`. The response object passed to the callback has the native `com.ning.http.client.Response` instance as its prototype, so all its methods are supported.
 
