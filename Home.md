@@ -6,15 +6,21 @@
 
 ###[Getting started](https://github.com/mtopolnik/perftest-eclipse-plugin/wiki/Getting-started)
 
+Page overview:
+
 - create and run your first *RequestAge* script;
 - learn to read out the histograms;
 - expand the minimal script towards a full-blown test scenario.
 
 ###[RequestAge script skeleton](https://github.com/mtopolnik/perftest-eclipse-plugin/wiki/RequestAge-script-skeleton)
 
+Page overview:
+
 - learn about the three main callback functions in a *RequestAge* script.
 
 ###[Build and execute a request](https://github.com/mtopolnik/perftest-eclipse-plugin/wiki/Build-and-execute-a-request)
+
+Page overview:
 
 - meet the request builder, URL builder, and XML builder;
 - learn how to process responses;
