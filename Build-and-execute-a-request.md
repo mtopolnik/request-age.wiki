@@ -3,7 +3,7 @@ HTTP requests are built by the `ReqBuilder` object, obtained with
 ```javascript
 req(<name>).<http-method>(<url>)
 ```
-Here `<name>` is the name under which the request will be known in the GUI. If a request needs to be executed, but not shown in the GUI, the name can be left out:
+Here `<name>` is the name under which the request will be known in the GUI and `<http-method>` is the HTTP method in lowercase. If a request needs to be executed, but not shown in the GUI, the name can be left out:
 ```javascript
 req.<http-method>(<url>)
 ```
