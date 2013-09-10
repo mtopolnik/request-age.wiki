@@ -34,14 +34,14 @@ Note the following elements:
 - the blue bar next to it is a reading of the current requests per second, shown numerically below it (354);
 - the scale is logarithmic, with ticks at 2-4-6-8-10-20-40-...;
 - on the logarithmic scale itself, below the `10` marking, note a blue notch surrounded by a grey range: this visualizes the reciprocal of the average response time (the unit is 1/sec) and the associated confidence interval. We can read out 1/6th of a second average response and the confidence interval extending from approx. 1/5th to 1/8th of a second;
-- the main part is occupied by the histogram: for a given age in seconds, it shows how many pending requests there are of that age. The cluster just to the right of the zero mark shows that most requests are up to a tenth of a second old and the tiny dots more to the right show that a few requests are waiting for up to a half second;
+- the main part is occupied by the histogram: for a given age in seconds, it shows how many pending requests there are of that age. In this snapshot, the cluster just to the right of the zero mark shows that most requests are up to a tenth of a second old and the tiny dots more to the right show that a few requests are waiting for up to a half second;
 - all the way to the right is the sum total of pending requests, presented as a number (62) and graphically, as the tan line. The line will grow into a fat rectangle if the server goes into overload.
 
 On the second snapshot we see a situation typical for server overload:
 
 ![Histogram-overload](http://i811.photobucket.com/albums/zz35/mtopolnik/requestAge_zps6c81fd89.png)
 
-About 8 seconds ago we raised the load to 812 requests per second and there are 4498 outstanding requests (and growing). The histogram is sloping to the right, meaning that the server is still serving many requests, giving preference to the older ones, but it is not able to keep up with the pressure. Note the yellow bar just to the right of the blue requests-per-second bar: this bar shows the *difference* between requests and responses per second. It extends from the top of the blue bar down, towards the point which marks the current responses-per-second rate: 200. It did not appear in the first histogram, where the requests and responses were balanced. Here we can see that there is an imbalance, resulting in the constant growth of the pending request count.
+About 8 seconds ago we raised the load to 812 requests per second and there are 4498 outstanding requests (and growing). The histogram is sloping to the right, meaning that the server is still serving many requests, giving preference to the older ones, but it is not able to keep up with the pressure. Note the yellow bar just to the right of the blue requests-per-second bar: it shows the *difference* between requests and responses per second. It extends from the top of the blue bar down, towards the point which marks the current responses-per-second rate: 200. It did not appear in the first histogram, where the requests and responses were balanced. Here we can see that there is an imbalance, resulting in the constant growth of the pending request count.
 
 The third snapshot shows what happened after we first dropped the load to zero for a few seconds, then reduced it back to the initial level:
 
