@@ -114,7 +114,7 @@ The default is `success`: a response with an error status code will be labeled a
 req.acceptableStatus('ok');
 ```
 ####Discard response body
-In regular operation the entire response body is loaded into RAM before the response object is passed to the callback. Sometimes the response body can be very large. If the callback will not need to analyze the response body, we can order the body to be discarded altogether:
+In regular operation the entire response body is loaded into RAM before the response object is passed to the callback. Sometimes the response body can be very large. If the callback will not need to analyze the response body, we can order up front to discard the response body:
 ```javascript
 req('example').get('http://www.example.org').goDiscardingBody(step2);
 function step2(r) { spy('Response body: {}', r.stringBody()); } // body is empty
