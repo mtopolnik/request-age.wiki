@@ -104,6 +104,9 @@ function step2() {
 }
 step1();
 ```
+- `delay(3)` delays the request by 3 seconds;
+- `delay(3,5)` delays by a random amount between 3 and 5 seconds.
+
 ####Acceptable status codes
 To simplify response checking, and also to optimize memory usage, we can specify which HTTP status codes are deemed as an acceptable (non-error) response: either `any`, `success` (codes less than 400), or `ok` (just the 200-something codes):
 ```javascript
