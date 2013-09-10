@@ -1,3 +1,9 @@
+###Installation instructions
+
+1. [Download](https://sourceforge.net/projects/requestage/files) the latest version from SourceForge;
+2. drop the plug-in JAR into Eclipse's `dropins` folder;
+3. start Eclipse.
+
 ###[Getting started](https://github.com/mtopolnik/perftest-eclipse-plugin/wiki/Getting-started)
 
 - create and run your first *RequestAge* script;
