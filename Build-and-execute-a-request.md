@@ -100,12 +100,12 @@ function step1() {
   req('delayedBy3sec').get('http://example.org/item').s(itemId).delay(3).go(step2);
 }
 function step2() { 
-  req('delayedBy3to5sec').get('http://example.org/user').s(userId).delay(3,5).go(spy); 
+  req('delayedBy3_1to5_2sec').get('http://example.org/user').s(userId).delay(3.1, 5.2).go(spy); 
 }
 step1();
 ```
 - `delay(3)` delays the request by 3 seconds;
-- `delay(3,5)` delays by a random amount between 3 and 5 seconds.
+- `delay(3.1, 5.2)` delays by a random amount between 3.1 and 5.2 seconds.
 
 ####Acceptable status codes
 To simplify response checking, and also to optimize memory usage, we can specify which HTTP status codes are deemed as an acceptable (non-error) response: either `any`, `success` (codes less than 400), or `ok` (just the 200-something codes):
