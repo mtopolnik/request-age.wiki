@@ -42,6 +42,11 @@ On the second snapshot we see a situation typical for server overload:
 
 About 8 seconds ago we raised the load to 812 requests per second and there are 4498 outstanding requests (and growing). The histogram is sloping to the right, meaning that the server is still serving many requests, giving preference to the older ones, but it is not able to keep up with the pressure. Note the yellow bar just to the right of the blue requests-per-second bar: this bar shows the *difference* between requests and responses per second. It extends from the top of the blue bar down, towards the point which marks the current responses-per-second rate: 200. It did not appear in the first histogram, where the requests and responses were balanced. Here we can see that there is an imbalance, resulting in the constant growth of the pending request count.
 
+The third snapshot shows what happened after we first dropped the load to zero for a few seconds, then reduced it back to the previous level:
+
+![Histogram-recovery](http://i811.photobucket.com/albums/zz35/mtopolnik/requestAge3_zpsf70834bb.png)
+
+Notice the small green stub extending upwards from the blue request-per-second bar: this shows there's a surplus of responses over requests: the server is catching up with old requests. Also notice the red bar extending from the bottom of the scale: this indicates *failures per second*. By double-clicking the histogram we can get a full stack trace of the exception which indicated the most recent failure: in this case it's a timeout at the client side (the default timeout is 20 seconds).
 
 ###More scripting
 
