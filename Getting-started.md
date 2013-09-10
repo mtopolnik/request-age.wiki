@@ -34,7 +34,7 @@ Note the following elements:
 - the blue bar next to it is a reading of the current requests per second, shown numerically below it (354);
 - the scale is logarithmic, with ticks at 2-4-6-8-10-20-40-...;
 - on the logarithmic scale itself, below the `10` marking, note a blue notch surrounded by a grey range: this visualizes the reciprocal of the average response time (the unit is 1/sec) and the associated confidence interval. We can read out 1/6th of a second average response and the confidence interval extending from approx. 1/5th to 1/8th of a second;
-- the main part is occupied by the histogram: for a given age in seconds, it shows how many pending requests there are of that age. The histogram does not refer to the logarithmic scale: it uses a simple linear scale, each pixel representing one request;
+- the main part is occupied by the histogram: for a given age in seconds, it shows how many pending requests there are of that age. The histogram does not refer to the logarithmic scale: it is linear, each pixel representing one request;
 - in this snapshot, the cluster just to the right of the zero mark shows that most requests are up to a tenth of a second old and the tiny dots more to the right show that a few requests are waiting for up to a half second;
 - all the way to the right is the sum total of pending requests, presented as a number (62) and graphically, as the tan line. The line will grow into a fat rectangle if the server goes into overload.
 
