@@ -1,3 +1,5 @@
+An `&` in the method signatures marks the end of the mandatory arguments and the beginning of optional arguments.
+
 ###`require(filename)`
 Evaluates the named file as a part of the current RequestAge script.
 
