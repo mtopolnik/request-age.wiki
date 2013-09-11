@@ -1,3 +1,12 @@
+###`require(filename)`
+Evaluates the named file as a part of the current RequestAge script.
+
+If `filename` names a relative path, it is relative to the location of the top-level script being executed.
+
+Multiple `require`s of the same file are allowed: repetitions will be simply ignored.
+
+`require` returns a boolean value indicating whether the file was evaluated (`true`) or ignored as a repetition (`false`).
+
 ###`req`: factory of `ReqBuilder`s
 
 `req` is used both as an object and a function.
@@ -23,15 +32,10 @@ Sets the default for the range of HTTP response status code which are deemed as 
 ####`req.declare(name...)`
 Declares the names of requests to be tracked in the GUI. Must be called before creating any named requests.
 
-###`require(filename)`
-Evaluates the named file as a part of the current RequestAge script.
+###`url(baseUrl)`
+Factory of `UrlBuilder` objects.
 
-If `filename` names a relative path, it is relative to the location of the top-level script being executed.
-
-Multiple `require`s of the same file are allowed: repetitions will be simply ignored.
-
-`require` returns a boolean value indicating whether the file was evaluated (`true`) or ignored as a repetition (`false`).
-
+`baseUrl` is a string specifying the base URL. At a minimum it must contain the URI scheme (`http` or `https`) and authority (username, server port) parts; the rest can be added through URL builder's methods.
 ###`ns(prefix, & uri)`
 Factory of JDOM2 `Namespace` objects, as accepted by the `xml()` global function and `JdomBuilder`'s `el` method. 
 `<prefix>` indicates the prefix to be used for the namespace;
@@ -80,12 +84,6 @@ The `expr` string is compiled and returned as an `XPathExpression` object. If `e
 The `expr` string is compiled and returned as a `java.util.regex.Pattern` object. If `expr` was seen previously, the corresponding `Pattern` object is retrieved from the cache without recompiling. The cache is limited to 256 entries; all further expressions are recompiled every time.
 
 **Note**: JavaScript has its own native regular expression support. This function is provided as a second choice, when there is a specific reason to use Java's regular expressions (could be performance or a missing feature in JavaScript's regex).
-
-###`url(baseUrl)`
-Factory of `UrlBuilder` objects.
-
-`baseUrl` is a string specifying the base URL. At a minimum it must contain the URI scheme (`http` or `https`) and authority (username, server port) parts; the rest can be added through URL builder's methods.
-
 ###`spy(arg)`
 ###`spy(template, arg, & args)`
 ###`infoSpy(arg)`
