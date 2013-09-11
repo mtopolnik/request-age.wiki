@@ -63,7 +63,7 @@ Parses the input into a JDOM2 document tree.
 - an `InputStream`, or
 - a string.
 
-`prettyXml(input)`
+###`prettyXml(input)`
 Returns an object whose `toString` method will return a pretty-printed (indented) XML string representation of the `input`, which can be:
 - a `Response` object,
 - an `InputStream`,
