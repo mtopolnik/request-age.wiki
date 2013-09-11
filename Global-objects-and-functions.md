@@ -67,5 +67,33 @@ Returns an object whose `toString` method will return a pretty-printed (indented
 
 Note that the creation of the XML string is lazy and the input argument is retained until the first invocation of `toString`, after which it is released. This means that the cost of pretty printing is incurred only if the result of this function is actually used. This makes it safe to pass to `spy` and `infoSpy`, which will not call `toString` on their arguments unless the appropriate logging level is enabled.
 
-`xpath(expr)`
-Factory of JDOM2 `XPathExpression` objects.
+###`xpath(expr)`
+
+`expr` is a string, an XPath 1.0 expression.
+
+The `expr` string is compiled and returned as an `XPathExpression` object. If `expr` was seen previously, the corresponding `XPathExpression` object is retrieved from the cache without recompiling. The cache is limited to 256 entries; all further expressions are recompiled every time.
+
+###`regex(expr)`
+
+`expr` is a string, a Java regex expression.
+
+The `expr` string is compiled and returned as a `java.util.regex.Pattern` object. If `expr` was seen previously, the corresponding `Pattern` object is retrieved from the cache without recompiling. The cache is limited to 256 entries; all further expressions are recompiled every time.
+
+**Note**: JavaScript has its own native regular expression support. This function is provided as a second choice, when there is a specific reason to use Java's regular expressions (could be performance or a missing feature in JavaScript's regex).
+
+###`url(baseUrl)`
+Factory of `UrlBuilder` objects.
+
+`baseUrl` is a string specifying the base URL. At a minimum it must contain the URI scheme (`http` or `https`) and authority (username, server port) parts; the rest can be added through URL builder's methods.
+
+###`spy(arg)`
+###`spy(template, arg, & args)`
+###`infoSpy(arg)`
+###`infoSpy(template, arg, & args)`
+
+Log a message at the `DEBUG` (`spy`) or `INFO` (`infoSpy`) level.
+
+If there is a single argument, it is logged as-is.
+
+If there are two or more arguments, then the first one is used as an SLF4j *template*, where `{}` marks a placeholder where further arguments will be inserted. This avoids the cost of `toString()` conversion when the log statement will be ignored due to a disabled logging level.
+
