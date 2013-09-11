@@ -62,7 +62,7 @@ History is kept for the following quantities:
 - requests per second;
 - failures per second.
 
-Up in the RequestAge view's title bar there is a button which will open a report window:
+Up in the RequestAge view's title bar, next to the stop button, there is a button which will open a report window:
 
 ![RequestAge view title bar](http://i811.photobucket.com/albums/zz35/mtopolnik/RequestAge-titlebar_zpsa07a2a5f.png)
 
