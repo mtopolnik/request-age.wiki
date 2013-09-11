@@ -48,7 +48,40 @@ The third snapshot shows what happened after we first dropped the load to zero f
 
 ![Histogram-recovery](http://i811.photobucket.com/albums/zz35/mtopolnik/requestAge3_zpsf70834bb.png)
 
-Notice the small green stub extending upwards from the blue request-per-second bar: this shows there's a surplus of responses over requests: the server is catching up with old requests. Also notice the red bar extending from the bottom of the scale: this indicates *failures per second*. By double-clicking the histogram we can get a full stack trace of the exception which indicated the most recent failure: in this case it's a timeout at the client side (the default timeout is 20 seconds).
+Notice the small green stub extending upwards from the blue request-per-second bar: this shows there's a surplus of responses over requests: the server is catching up with old requests. Also notice the red bar extending from the bottom of the scale: this indicates *failures per second*. **By double-clicking the histogram we can get a full stack trace** of the exception which indicated the most recent failure: in this case it's a timeout at the client side (the default timeout is 20 seconds).
+
+###History view and snapshot report
+
+In the history view we can review the history of certain quantities throughout a stress-testing session:
+
+![RequestAge history](http://i811.photobucket.com/albums/zz35/mtopolnik/RequestAge-history2_zps8e2287da.png)
+
+History is kept for the following quantities:
+- response time;
+- total pedning requests;
+- requests per second;
+- failures per second.
+
+Up in the RequestAge view's title bar there is a button which will open a report window:
+
+![RequestAge view title bar](http://i811.photobucket.com/albums/zz35/mtopolnik/RequestAge-titlebar_zpsa07a2a5f.png)
+
+The report documents the current value of a number of tracked quantities:
+
+![RequestAge report](http://i811.photobucket.com/albums/zz35/mtopolnik/RequestAge-report_zps0cfd12e7.png)
+
+The quantities shown for each tracked request are as follows:
+
+- request rate (requests per second);
+- pending requests;
+- successful response rate (responses per second);
+- failure rate (failures per second);
+- average of the response time over the last 2 seconds (or longer, a minimum of 50 responses is sampled)
+- standard deviation of the response time;
+- size of the response in bytes;
+- network bandwidth occupied by the responses.
+
+The last row shows the total for all tracked requests.
 
 ###More scripting
 
