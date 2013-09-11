@@ -1,0 +1,1 @@
+`ConfigBuilder` is primarily a `com.ning.http.client.AsyncHttpClientConfig$Builder`, with just one method added: `proxy(proxyString)`. This delegates to `AsyncHttpClientConfig$Builder.setProxyServer()` but simplifies its API: instead of requiring a `ProxyServer` instance, it accepts a string in the form `host:port`.
