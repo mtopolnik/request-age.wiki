@@ -85,9 +85,9 @@ The `expr` string is compiled and returned as a `java.util.regex.Pattern` object
 
 **Note**: JavaScript has its own native regular expression support. This function is provided as a second choice, when there is a specific reason to use Java's regular expressions (could be performance or a missing feature in JavaScript's regex).
 ###`spy(arg)`
-###`spy(template, arg, & args)`
+###`spy(template, arg, & args...)`
 ###`infoSpy(arg)`
-###`infoSpy(template, arg, & args)`
+###`infoSpy(template, arg, & args...)`
 
 Log a message at the `DEBUG` (`spy`) or `INFO` (`infoSpy`) level.
 
