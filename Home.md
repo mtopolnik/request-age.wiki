@@ -12,6 +12,7 @@ Page overview:
 
 - create and run your first *RequestAge* script;
 - learn to read out the histograms;
+- meet the History view and the snapshot reports;
 - expand the minimal script towards a full-blown test scenario.
 
 ###[RequestAge script skeleton](https://github.com/mtopolnik/perftest-eclipse-plugin/wiki/RequestAge-script-skeleton)
