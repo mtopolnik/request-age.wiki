@@ -1,7 +1,7 @@
 ###Installation instructions:
 
 1. [Download](https://sourceforge.net/projects/requestage/files) the latest version from SourceForge;
-2. drop the plug-in JAR into Eclipse's `dropins` folder;
+2. drop it into Eclipse's `dropins` folder;
 3. start Eclipse.
 
 The plug-in is compatible with JSE 6 onwards, and with Eclipse 3.5 (Galileo) onwards.
