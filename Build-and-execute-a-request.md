@@ -25,7 +25,7 @@ The base URL must contain at least the URL scheme and authority parts; path segm
 url('http://example.org:8009').frag('mid').s('items','1').q('show','title only').s('details').pp('x','100')
 ```
 will build this URL:
-```url
+```none
 http://example.org:8009/items/1/details;x=100?show=title+only#mid
 ```
 Note how `s()`, `q()`, and `frag()` methods may be arbitrarily interleaved because each independently builds its own part of the URL. The `pp()` method adds parameters to the latest path segment, so it must be properly ordered with respect to the `s()` method.
@@ -38,7 +38,7 @@ function commonQueryParams() {
 url('http://example.org').s('items').q(commonQueryParams())
 ```
 The result is
-```url
+```none
 http://example.org/items?show=title+only&filter=user%253Ddamien
 ```
 
