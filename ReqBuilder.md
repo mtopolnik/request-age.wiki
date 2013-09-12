@@ -1,4 +1,4 @@
-As documented in [Global objects and functions](https://github.com/mtopolnik/perftest-eclipse-plugin/wiki/Global-objects-and-functions), a `ReqBuilder` instance is obtained from the `req` global object. This page documents the methods available on `ReqBuilder`.
+As documented in [Global objects and functions](https://github.com/mtopolnik/perftest-eclipse-plugin/wiki/Global-objects-and-functions), a `ReqBuilder` instance is obtained from the `req` global object. `ReqBuilder`'s prototype is [`AsychHttpClient.BoundRequestBuilder`](http://asynchttpclient.github.io/async-http-client/apidocs/com/ning/http/client/AsyncHttpClient.BoundRequestBuilder.html). Note that `BoundRequestBuilder`'s methods return the `BoundRequestBuilder` instance, therefore you cannot chain more `ReqBuilder` method calls after a call to a `BoundRequestBuilder`'s method.
 
 ###`get(url)`, `put(url)`, `post(url)`, `delete(url)`, `head(url)`, and `options(url)`
 These specify the HTTP method and URL of the request. They should be used on a *named* request builder; unnamed builders are obtained by calling identical methods on the `req` global object.
@@ -17,6 +17,3 @@ Delays the request by the specified amount of seconds. If two numbers are given,
 
 ###`go(& callback)`, `goDiscardingBody(& callback)`
 Executes the request. If a callback is specified, it will receive the [response](https://github.com/mtopolnik/perftest-eclipse-plugin/wiki/BetterResponse). The `goDiscardingBody` variant will receive the response without the body (to conserve memory). Note that the body is discarded whenever the callback is not specified, so using `goDiscardingBody()` with no argument is exactly the same as using `go()` with no argument.
-
-###`brb`
-The `brb` property resolves to the underlying [`BoundRequestBuilder`](http://asynchttpclient.github.io/async-http-client/apidocs/com/ning/http/client/AsyncHttpClient.BoundRequestBuilder.html) instance, which for example be used to add request headers.
