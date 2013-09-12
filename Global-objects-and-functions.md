@@ -9,19 +9,19 @@ Multiple `require`s of the same file are allowed: repetitions will be simply ign
 
 `require` returns a boolean value indicating whether the file was evaluated (`true`) or ignored as a repetition (`false`).
 
-###`req`: factory of `ReqBuilder`s
+###`req`: factory of [`ReqBuilder`s](https://github.com/mtopolnik/perftest-eclipse-plugin/wiki/ReqBuilder)
 
 `req` is used both as an object and a function.
 
 ####`req(name)` 
-Returns a `ReqBuilder` for a named request.
+Returns a [`ReqBuilder`](https://github.com/mtopolnik/perftest-eclipse-plugin/wiki/ReqBuilder) for a named request.
 
 ####`req.<http-method>(url)` 
-Returns a `ReqBuilder` for an unnamed request. 
+Returns a [`ReqBuilder`](https://github.com/mtopolnik/perftest-eclipse-plugin/wiki/ReqBuilder) for an unnamed request. 
 
 `<http-method>` is one of `get`, `put`, `post`, `delete`, `head`, or `options`.
 
-`url` is a string, commonly built by the `UrlBuilder`.
+`url` is a string, commonly built by the [`UrlBuilder`](https://github.com/mtopolnik/perftest-eclipse-plugin/wiki/UrlBuilder).
 
 ####`req.acceptableStatus(status)`
 Sets the default for the range of HTTP response status code which are deemed as acceptable (not indicating a failure). Since this mutates the global state, it should be called inside the `init()` method. Calling it from `test()` will have unpredictable consequences.
@@ -35,7 +35,7 @@ Sets the default for the range of HTTP response status code which are deemed as 
 Declares the names of requests to be tracked in the GUI. Must be called before creating any named requests.
 
 ###`url(baseUrl)`
-Factory of `UrlBuilder` objects.
+Factory of [`UrlBuilder`](https://github.com/mtopolnik/perftest-eclipse-plugin/wiki/UrlBuilder) objects.
 
 `baseUrl` is a string specifying the base URL. At a minimum it must contain the URI scheme (`http` or `https`) and authority (username, server port) parts; the rest can be added through URL builder's methods.
 ###`ns(prefix, & uri)`
@@ -47,7 +47,7 @@ Factory of JDOM2 `Namespace` objects, as accepted by the `xml()` global function
 Declares an XML namespace prefix, allowing later calls to `ns()` to use just the prefix argument.
 
 ###`xml(root, & ns)`
-Factory of `JdomBuilder` objects.
+Factory of [`JdomBuilder`](https://github.com/mtopolnik/perftest-eclipse-plugin/wiki/JdomBuilder) objects.
 
 `root` is the root, specified as either:
 - a string: the name of the root element,
@@ -96,4 +96,3 @@ Log a message at the `DEBUG` (`spy`) or `INFO` (`infoSpy`) level.
 If there is a single argument, it is logged as-is.
 
 If there are two or more arguments, then the first one is used as an SLF4j *template*, where `{}` marks a placeholder where further arguments will be inserted. This avoids the cost of `toString()` conversion when the log statement will be ignored due to a disabled logging level.
-
