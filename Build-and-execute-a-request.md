@@ -7,7 +7,6 @@ Here `<name>` is the name under which the request will be known in the GUI and `
 req.<http-method>(<url>)
 ```
 Without explicit declaration, all named requests are tracked in the GUI. We can also explicitly enumerate all requests which we want to appear in the GUI:
-
 ```javascript
 function init() {
   req.declare('getList', 'getOneItem');
