@@ -14,9 +14,9 @@ Resulting XML:
 ```
 
 ###`end(& name)`
-Ends the current element. Its parent becomes the new current element. Example:
+Ends (closes) the current element. Its parent becomes the new current element. If name is given, it must match the simple name (ignoring namespace) of the element being closed. Example:
 ```javascript
-xml('root').el('x').el('y').text('aoeu').end().el('z').text('snth');
+xml('root').el('x').el('y').text('aoeu').end('y').el('z').text('snth');
 ```
 Resulting XML:
 ```xml
