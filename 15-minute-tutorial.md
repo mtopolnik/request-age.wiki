@@ -20,7 +20,7 @@ Replace the URL with something that will give a succesful response. **WARNING: c
 
 ###Script explained
 
-The presented script will stress-test an HTTP GET request to `wwww.example.org`. The `req()` function returns a request builder, and its `go()` method makes the request execute. `go(spy)` means that the `spy` function will be called with the response. `spy` is a built-in function which logs its argument at the `DEBUG` level. The logging level is configured to `DEBUG` only during the initial call to `init()`, then switches to `INFO`, so this way you'll get just the first result in the logs and the main stress testing session will not inundate the logs. For exceptional cases where you want logging to remain on during the stress test, there is also the `infoSpy` function.
+The presented script will stress-test an HTTP GET request to `wwww.example.org`. The [`req()`](https://github.com/mtopolnik/perftest-eclipse-plugin/wiki/Global-objects-and-functions#reqname) function returns the [request builder](https://github.com/mtopolnik/perftest-eclipse-plugin/wiki/ReqBuilder), and its [`go()`](https://github.com/mtopolnik/perftest-eclipse-plugin/wiki/ReqBuilder#go-callback-godiscardingbody-callback) method makes the request execute. `go(spy)` means that the `spy` function will be called with the response. [`spy`](https://github.com/mtopolnik/perftest-eclipse-plugin/wiki/Global-objects-and-functions#spyarg) is a built-in function which logs its argument at the `DEBUG` level. The logging level is configured to `DEBUG` only during the initial call to [`init()`](https://github.com/mtopolnik/perftest-eclipse-plugin/wiki/RequestAge-script-skeleton#init), then switches to `INFO`, so this way you'll get just the first result in the logs and the main stress testing session will not inundate the logs. For exceptional cases where you want logging to remain on during the stress test, there is also the [`infoSpy`](https://github.com/mtopolnik/perftest-eclipse-plugin/wiki/Global-objects-and-functions#infospyarg) function.
 
 ###Histograms explained
 
@@ -87,7 +87,7 @@ The last row shows the total for all tracked requests.
 
 We'll extend our basic script a bit and show a good idiom for chained requests.
 
-If we need to extract data from the response, we should provide our own callback function. *RequestAge* has built-in functions to parse the response as JSON and XML; otherwise you may obtain the response body as a `String`, binary data, or a Java `InputStream`. The response object passed to the callback has the native `com.ning.http.client.Response` instance as its prototype, so all its methods are supported.
+If we need to extract data from the response, we should provide our own callback function. *RequestAge* has built-in functions to parse the response as [JSON](https://github.com/mtopolnik/perftest-eclipse-plugin/wiki/BetterResponse#jsonbody) and [XML](https://github.com/mtopolnik/perftest-eclipse-plugin/wiki/BetterResponse#xmlbody); otherwise you may obtain the response body as a `String`, binary data, or a Java `InputStream`. The response object passed to the callback has the native [`com.ning.http.client.Response`](http://asynchttpclient.github.io/async-http-client/apidocs/com/ning/http/client/Response.html) instance as its prototype, so all its methods are supported.
 
 Let's say we receive an XML response:
 
@@ -100,7 +100,7 @@ function test() {
 }
 ```
 
-`r.xmlBody()` returns a JDOM2 document tree reflecting the parsed XML response. This is passed to Jaxen's XPath evaluator returned by the `xpath` built-in function. Evaluators are cached to avoid the cost of repeated compiling of the same XPath expression.
+[`r.xmlBody()`](https://github.com/mtopolnik/perftest-eclipse-plugin/wiki/BetterResponse#xmlbody) returns a JDOM2 document tree reflecting the parsed XML response. This is passed to Jaxen's XPath evaluator returned by the [`xpath`](https://github.com/mtopolnik/perftest-eclipse-plugin/wiki/Global-objects-and-functions#xpathexpr) built-in function. Evaluators are cached to avoid the cost of repeated compiling of the same XPath expression.
 
 If you want to place another request based on the retrieved ID, you'll make it from inside the callback:
 
@@ -115,7 +115,7 @@ function test() {
   });
 }
 ```
-Note that we now build our URL using the `url` function, which returns a URL builder object. Its method `s` adds path segments to the URL (you can read the method as "slash", if you like). So for example our URL will be `http://www.example.org/2343/list`. Again we supply a callback and extract the first list item.
+Note that we now build our URL using the [`url`](https://github.com/mtopolnik/perftest-eclipse-plugin/wiki/Global-objects-and-functions#urlbaseurl) function, which returns the [URL builder](https://github.com/mtopolnik/perftest-eclipse-plugin/wiki/UrlBuilder) object. Its method `s` adds path segments to the URL (you can read the method as "slash", if you like). So for example our URL will be `http://www.example.org/2343/list`. Again we supply a callback and extract the first list item.
 
 Now the main pattern of the asynchronous coding style is emerging: each successive HTTP request requires another callback to process it. If all the functions are defined in-place as above, the nesting level gets ever deeper. The preferred style, well-supported by the semantics of JavaScript's function scope, would be to define each function directly inside the `test` function:
 ```javascript
