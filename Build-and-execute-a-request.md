@@ -1,17 +1,16 @@
 HTTP requests are built by the `ReqBuilder` object, obtained with
-
-```javascript
+```
 req(<name>).<http-method>(<url>)
 ```
 Here `<name>` is the name under which the request will be known in the GUI and `<http-method>` is the HTTP method in lowercase. If a request needs to be executed, but not shown in the GUI, the name can be left out:
-```javascript
+```
 req.<http-method>(<url>)
 ```
 Without explicit declaration, all named requests are tracked in the GUI. We can also explicitly enumerate all requests which we want to appear in the GUI:
+
 ```javascript
 function init() {
   req.declare('getList', 'getOneItem');
-  ...
 }
 ```
 This approach makes it easier to switch the tracking of individual requests on and off as needed.
@@ -19,7 +18,7 @@ This approach makes it easier to switch the tracking of individual requests on a
 ###Build the URL
 
 The URL can be specified in full as a string, or built using the URL builder, obtained by
-```javascript
+```
 url(<base>)
 ```
 The base URL must contain at least the URL scheme and authority parts; path segments, path parameters, query parameters, and fragment may be added by invoking the builder's methods `s()`, `pp()`, `q()`, and `frag()`, respectively. For example,
