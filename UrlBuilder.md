@@ -9,7 +9,7 @@ Adds path parameters to the latest path segment. The argument list is partitione
 pp('a','3', 'b','5', ['c','6', 'd','7'], [['e','8'], ['f','9']])
 ```
 
-###`pp(pvPairs...)`
+###`q(pvPairs...)`
 Adds query parameters to the URL. The argument list is partitioned into *param-value* pairs. An array can be passed at a *param* position and will be recursively flattened into more *param-value* pairs. Example: 
 ```javascript
 q('a','3', 'b','5', ['c','6', 'd','7'], [['e','8'], ['f','9']])
