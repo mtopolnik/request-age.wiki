@@ -6,7 +6,7 @@
 
 The plug-in is compatible with JSE 6 onwards, and with Eclipse 3.5 (Galileo) onwards.
 
-###[15-minute tutorial](https://github.com/mtopolnik/perftest-eclipse-plugin/wiki/15minutetutorial)
+###[15-minute tutorial](https://github.com/mtopolnik/perftest-eclipse-plugin/wiki/15-minute-tutorial)
 
 Page overview:
 
