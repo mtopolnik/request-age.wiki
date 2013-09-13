@@ -1,4 +1,4 @@
-As documented in [Global objects and functions](https://github.com/mtopolnik/perftest-eclipse-plugin/wiki/Global-objects-and-functions), a `ReqBuilder` instance is obtained from the `req` global object. `ReqBuilder`'s prototype is [`AsychHttpClient.BoundRequestBuilder`](http://asynchttpclient.github.io/async-http-client/apidocs/com/ning/http/client/AsyncHttpClient.BoundRequestBuilder.html). Note that `BoundRequestBuilder`'s methods return the `BoundRequestBuilder` instance, therefore you cannot chain more `ReqBuilder` method calls after a call to a `BoundRequestBuilder`'s method.
+As documented in [Global objects and functions](https://github.com/mtopolnik/perftest-eclipse-plugin/wiki/Global-objects-and-functions), a `ReqBuilder` instance is obtained from the `req` global object. `ReqBuilder`'s prototype is [`AsychHttpClient.BoundRequestBuilder`](http://asynchttpclient.github.io/async-http-client/apidocs/com/ning/http/client/AsyncHttpClient.BoundRequestBuilder.html).
 
 An `&` in the method signatures marks the end of the mandatory arguments and the beginning of optional arguments.
 
