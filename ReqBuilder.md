@@ -15,7 +15,7 @@ Sets the body of the request. The argument can be:
 - a string: it is used as-is and no content type header is added.
 
 ###`delay(seconds)`, `delay(minSeconds, maxSeconds)`
-Causes the request to be delayed by the specified amount of seconds. If two numbers are given, a random delay is chosen within that range. Note that a call to `delay` completes immediately: its effect is to delay the execution of the `go` method, once it is called.
+Causes the request to be delayed by the specified amount of seconds. If two numbers are given, a random delay is chosen within that range. Note that a call to `delay()` completes immediately: its effect is to delay the execution of the `go()` method, once it is called. Furthermore, the `go()` method will also complete immediately, but will schedule the execution of the request after the delay specified by `delay();
 
 ###`go(& callback)`, `goDiscardingBody(& callback)`
 Executes the request. If a callback is specified, it will receive the [response](https://github.com/mtopolnik/perftest-eclipse-plugin/wiki/BetterResponse). The `goDiscardingBody` variant will receive the response without the body (to conserve memory). Note that the body is discarded whenever the callback is not specified, so using `goDiscardingBody()` with no argument is exactly the same as using `go()` with no argument.
