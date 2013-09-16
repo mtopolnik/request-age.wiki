@@ -91,8 +91,16 @@ The `expr` string is compiled and returned as a `java.util.regex.Pattern` object
 ###`infoSpy(arg)`
 ###`infoSpy(template, arg, & args...)`
 
-Log a message at the `DEBUG` (`spy`) or `INFO` (`infoSpy`) level.
+Log a message at the `DEBUG` (`spy`) or `INFO` (`infoSpy`) level and return the last argument.
 
 If there is a single argument, it is logged as-is.
 
 If there are two or more arguments, then the first one is used as an SLF4j *template*, where `{}` marks a placeholder where further arguments will be inserted. This avoids the cost of `toString()` conversion when the log statement will be ignored due to a disabled logging level.
+
+The fact that these functions return their last argument makes them specifically convenient to insert logging at any point without disturbing the existing code structure. For example, in this line of code:
+
+    req('items').get(url('http://www.example.org').s('items')).go();
+
+if we want to log the URL, we can simply surround the expression which builds it with a `spy`:
+
+    req('test').get(spy('Using URL: {}', url('http://www.example.org').s('items'))).go();
