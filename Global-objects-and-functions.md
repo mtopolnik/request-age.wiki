@@ -31,6 +31,8 @@ Sets the default for the range of HTTP response status code which are deemed as 
 - `success`: only 200-something and 300-something status codes are acceptable;
 - `ok`: only 200-something status codes are acceptable.
 
+Note that each request may specify its own acceptable status range, by invoking [`ReqBuilder#accept`](https://github.com/mtopolnik/request-age/wiki/ReqBuilder#acceptstatus).
+
 ####`req.declare(name...)`
 Declares the names of requests to be tracked in the GUI. Must be called before creating any named requests.
 
