@@ -36,6 +36,9 @@ Note that each request may specify its own acceptable status range, by invoking 
 ####`req.declare(name...)`
 Declares the names of requests to be tracked in the GUI. Must be called before creating any named requests.
 
+####`req.maxThrottle(int)`
+Sets the maximum requests-per-second rate when the throttle slider is pushed all the way.
+
 ###`url(baseUrl)`
 Factory of [`UrlBuilder`](https://github.com/mtopolnik/perftest-eclipse-plugin/wiki/UrlBuilder) objects.
 
