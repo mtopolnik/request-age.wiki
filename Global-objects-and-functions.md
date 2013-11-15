@@ -42,6 +42,8 @@ Sets the maximum requests-per-second rate when the throttle slider is pushed all
 ####`req.showRunningScriptCount(boolean)`
 If the argument is `true` or missing, then activates the display of the number of invocations of the `test` function currently in progress. The number is shown above the throttle slider. An invocation of the `test` function is considered complete when the function itself completes *and* any callbacks it submitted complete, *and* any callbacks submitted from those callbacks complete, etc. In other words, the complete chain of events initiated by calling `test` must have happened for the invocation to be considered complete.
 
+This indicator will be useful if you write such a `test` function that it simulates the behavior of a user of the system, including pauses between requests and possible loops. The number shown will then mean "the number of concurrent users actively using the system".
+
 ###`url(baseUrl)`
 Factory of [`UrlBuilder`](https://github.com/mtopolnik/perftest-eclipse-plugin/wiki/UrlBuilder) objects.
 
