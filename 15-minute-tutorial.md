@@ -54,7 +54,7 @@ Notice the small green stub extending upwards from the blue request-per-second b
 
 In the history view we can review the history of certain quantities throughout a stress-testing session:
 
-![RequestAge history](http://i811.photobucket.com/albums/zz35/mtopolnik/RequestAge-history2_zps8e2287da.png)
+![RequestAge history](http://i811.photobucket.com/albums/zz35/mtopolnik/scatter-example_zps3d159586.png)
 
 History is kept for the following quantities:
 - total pending requests;
