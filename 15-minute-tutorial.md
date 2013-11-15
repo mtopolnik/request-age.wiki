@@ -57,10 +57,11 @@ In the history view we can review the history of certain quantities throughout a
 ![RequestAge history](http://i811.photobucket.com/albums/zz35/mtopolnik/RequestAge-history2_zps8e2287da.png)
 
 History is kept for the following quantities:
+- total pending requests;
 - response time;
-- total pedning requests;
 - requests per second;
-- failures per second.
+- failures per second;
+- response time scatter chart: each dot means "there was at least one request made at time X, which took Y time to receive a response (or failure).
 
 Up in the RequestAge view's title bar, next to the stop button, there is a button which will open a report window:
 
