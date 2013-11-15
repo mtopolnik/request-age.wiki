@@ -150,7 +150,7 @@ function test() {
           id = xpath('/resp/user/id/text()').evaluateFirst(r.xmlBody());
           req('getList').get(url('http://www.example.org').s(id, 'list')).go(steps[i++]);
        },
-       function step3(r) {
+       function(r) {
           firstItem = xpath('/resp/items/item[1]/text()').evaluateFirst(r.xmlBody());
        }
    ];
