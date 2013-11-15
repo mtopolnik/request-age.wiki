@@ -136,3 +136,24 @@ function test() {
   step1();
 }
 ```
+
+The most convenient form is to put all the functions into an array and refer to them not by name, but by index in the array. The advantage of this approach is that each step can now easily be commented out without changing anything else:
+
+```javascript
+function test() {
+   var id, firstItem;
+   var i = 0;
+   var steps=
+      [
+       function() { req('example').get('http://www.example.org').go(steps[i++]); },
+       function(r) {
+          id = xpath('/resp/user/id/text()').evaluateFirst(r.xmlBody());
+          req('getList').get(url('http://www.example.org').s(id, 'list')).go(steps[i++]);
+       },
+       function step3(r) {
+          firstItem = xpath('/resp/items/item[1]/text()').evaluateFirst(r.xmlBody());
+       }
+   ];
+   steps[i++]();
+ }
+```
