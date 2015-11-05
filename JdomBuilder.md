@@ -54,7 +54,7 @@ Resulting XML:
 ###`emptyel(name, attrValuePairs...)`
 Adds an empty element below the current element. The current element remains the same. `attValuePairs` is a list of *attribute-value* pairs, as accepted by the `att` method. Example:
 ```javascript
-xml('root').emptyel('a','1', 'b','2');
+xml('root').emptyel('empty', 'a','1', 'b','2');
 ```
 Resulting XML:
 ```xml
