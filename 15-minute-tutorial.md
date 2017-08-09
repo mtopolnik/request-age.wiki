@@ -18,11 +18,11 @@ Replace the URL with something that will give a succesful response. **WARNING: c
 
 5. in the RequestAge view, find the slider to the left: this is the *throttle*. Apply it gently and watch what happens on the histogram.
 
-###Script explained
+### Script explained
 
 The presented script will stress-test an HTTP GET request to `wwww.example.org`. The [`req()`](https://github.com/mtopolnik/perftest-eclipse-plugin/wiki/Global-objects-and-functions#reqname) function returns the [request builder](https://github.com/mtopolnik/perftest-eclipse-plugin/wiki/ReqBuilder), whose [`go()`](https://github.com/mtopolnik/perftest-eclipse-plugin/wiki/ReqBuilder#go-callback-godiscardingbody-callback) method makes the request execute. `go(spy)` means that the `spy` function will be called with the response. [`spy`](https://github.com/mtopolnik/perftest-eclipse-plugin/wiki/Global-objects-and-functions#spyarg) is a built-in function which logs its argument at the `DEBUG` level. The logging level is configured to `DEBUG` only during the initial call to [`init()`](https://github.com/mtopolnik/perftest-eclipse-plugin/wiki/RequestAge-script-skeleton#init), then switches to `INFO`, so this way you'll get just the first result in the logs and the main stress testing session will not inundate the logs. For exceptional cases where you want logging to remain on during the stress test, there is also the [`infoSpy`](https://github.com/mtopolnik/perftest-eclipse-plugin/wiki/Global-objects-and-functions#infospyarg) function.
 
-###Histograms explained
+### Histograms explained
 
 The following picture shows a typical histogram for high, but bearable, server load. The server is able to keep up, but some requests are taking a longer time to serve:
 
@@ -50,7 +50,7 @@ The third snapshot shows what happened after we first dropped the load to zero f
 
 Notice the small green stub extending upwards from the blue request-per-second bar: this shows there's a surplus of responses over requests: the server is catching up with old requests. Also notice the red bar extending from the bottom of the scale: this indicates *failures per second*. **By double-clicking the histogram we can get a full stack trace** of the exception which indicated the most recent failure: in this case it's a timeout at the client side (the default timeout is 20 seconds).
 
-###History view and snapshot report
+### History view and snapshot report
 
 In the history view we can review the history of certain quantities throughout a stress-testing session:
 
@@ -84,7 +84,7 @@ The quantities shown for each tracked request are as follows:
 
 The last row shows the total for all tracked requests.
 
-###More scripting
+### More scripting
 
 We'll extend our basic script a bit and show a good idiom for chained requests.
 
