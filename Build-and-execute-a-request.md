@@ -14,7 +14,7 @@ function init() {
 ```
 This approach makes it easier to switch the tracking of individual requests on and off as needed.
 
-###Build the URL
+### Build the URL
 
 The URL can be specified in full as a string, or built using the [URL builder](https://github.com/mtopolnik/perftest-eclipse-plugin/wiki/UrlBuilder), obtained by
 ```
@@ -42,7 +42,7 @@ The result is
 http://example.org/items?show=title+only&filter=user%253Ddamien
 ```
 
-###Add body
+### Add body
 The method [`body()`](https://github.com/mtopolnik/perftest-eclipse-plugin/wiki/ReqBuilder#bodyb) adds body to the request. There is special support to easily build an XML or JSON body. Any JavaScript object or array is automatically JSONized and there is an [XML builder](https://github.com/mtopolnik/perftest-eclipse-plugin/wiki/JdomBuilder) object:
 ```javascript
 nsdecl('xa', 'http://example.org/xa');
@@ -64,7 +64,7 @@ will build this XML:
 </xa:root>
 ```
 
-###Execute request, process response
+### Execute request, process response
 The request is executed by calling the [`go()`](https://github.com/mtopolnik/perftest-eclipse-plugin/wiki/ReqBuilder#go-callback-godiscardingbody-callback) method:
 ```javascript
 req('example').get('http://www.example.org').go(spy);
@@ -89,9 +89,9 @@ function processXml(r) {
 ```
 XPath expressions are compiled on first usage and cached.
 
-###More options
+### More options
 
-####Delay
+#### Delay
 If we don't want all requests in the test scenario to execute immediately, we can schedule them with a delay. We should never use `java.lang.Thread.sleep()` because that would block the worker thread. In the setting of a stress-testing session this would lead to a quick meltdown of stress tester's resources. The request is delayed by calling [`delay()`](https://github.com/mtopolnik/perftest-eclipse-plugin/wiki/ReqBuilder#delayseconds-delayminseconds-maxseconds) on the request builder:
 ```javascript
 function step1() {
@@ -105,7 +105,7 @@ step1();
 - `delay(3)` delays the request by 3 seconds;
 - `delay(3.1, 5.2)` delays by a random amount between 3.1 and 5.2 seconds.
 
-####Acceptable status codes
+#### Acceptable status codes
 To simplify response checking, and also to optimize memory usage, we can specify which HTTP status codes are deemed as an [acceptable](https://github.com/mtopolnik/perftest-eclipse-plugin/wiki/ReqBuilder#acceptstatus) (non-error) response: either `any`, `success` (codes less than 400), or `ok` (just the 200-something codes):
 ```javascript
 req('example').get('http://www.example.org').accept('any').go(spy);
@@ -114,7 +114,7 @@ The default is `success`: a response with an error status code will be labeled a
 ```javascript
 req.acceptableStatus('ok');
 ```
-####Discard response body
+#### Discard response body
 In regular operation the entire response body is loaded into RAM before the response object is passed to the callback. Sometimes the response body can be very large. If the callback will not need to analyze the response body, we can order up front to [discard the response body](https://github.com/mtopolnik/perftest-eclipse-plugin/wiki/ReqBuilder#go-callback-godiscardingbody-callback):
 ```javascript
 req('example').get('http://www.example.org').goDiscardingBody(step2);
